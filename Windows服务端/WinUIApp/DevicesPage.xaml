@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LanWebDeploy_WinUI.DevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,22,28,28">
+        <StackPanel Spacing="16" MaxWidth="1120" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="访问设备" Style="{StaticResource PageTitleStyle}" />
+                    <TextBlock Text="查看通过局域网访问过本服务的设备"
+                               Style="{StaticResource PageSubtitleStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top" Margin="0,4,0,0">
+                    <Button Content="导出 CSV" Click="Export_Click">
+                    </Button>
+                    <Button Content="清空" Click="Clear_Click">
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Border Style="{StaticResource CardStyle}" Translation="0,0,24" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Padding="20,14" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="设备 IP" Style="{StaticResource CaptionStyle}" />
+                        <TextBlock Grid.Column="1" Text="访问次数" Style="{StaticResource CaptionStyle}" />
+                        <TextBlock Grid.Column="2" Text="最近访问" Style="{StaticResource CaptionStyle}" />
+                        <TextBlock Grid.Column="3" Text="客户端" Style="{StaticResource CaptionStyle}" />
+                    </Grid>
+                    <Grid Grid.Row="1" MinHeight="460">
+                        <ListView ItemsSource="{Binding Devices}" SelectionMode="None"
+                                  MaxHeight="520" HorizontalContentAlignment="Stretch">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="20,12" ColumnSpacing="16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="160" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Ip}" FontFamily="Consolas" FontSize="13"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Count}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Last}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Agent}" FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock Text="{Binding EmptyDevicesText}" Visibility="{Binding EmptyDevicesVisibility}"
+                                   Margin="20,18,20,0" Style="{StaticResource CaptionStyle}"
+                                   VerticalAlignment="Top" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+
+
+

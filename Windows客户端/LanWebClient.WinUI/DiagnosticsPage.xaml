@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LanWebClient.WinUI.DiagnosticsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid Padding="28,22,28,28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock Text="连接诊断" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="检查服务端版本、协议能力、端口连通性和局域网环境，排查连不上或功能异常的原因。"
+                           Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="RetryButton" Content="重新检测" Click="Retry_Click" />
+                <Button x:Name="CopyButton" Content="复制诊断报告" Click="Copy_Click" Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="14">
+                <InfoBar x:Name="ResultBar" IsOpen="False" IsClosable="False" />
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="基本信息" Style="{StaticResource SectionTitleStyle}" />
+                        <Grid x:Name="InfoGrid" ColumnSpacing="16" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="检查结果" Style="{StaticResource SectionTitleStyle}" />
+                        <StackPanel x:Name="CheckPanel" Spacing="10" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="局域网连接提示" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource CaptionStyle}">
+                            1. 扫描发现：客户端通过 UDP 广播 / mDNS 在局域网内寻找服务端；如果扫描不到，可直接输入「IP:端口」或扫描服务端二维码连接。请确认服务端已启动、手机或电脑与服务器在同一个 Wi-Fi / 路由器下，并关闭路由器的「AP 隔离 / 客户端隔离」。
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource CaptionStyle}">
+                            2. 防火墙：Windows 服务端首次监听端口时，Windows 防火墙需要允许专用网络入站；用「连接诊断」里的地址和端口可以快速确认端口是否可达。
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource CaptionStyle}">
+                            3. 版本兼容：服务端低于建议版本时部分新协议（/__api/fs、断点续传、搜索、上传重名策略）可能不可用，升级服务端后重新连接即可。
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

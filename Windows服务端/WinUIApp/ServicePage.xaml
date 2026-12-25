@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LanWebDeploy_WinUI.ServicePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,22,28,28">
+        <StackPanel Spacing="16" MaxWidth="1000" HorizontalAlignment="Stretch">
+            <StackPanel Spacing="4">
+                <TextBlock Text="服务设置" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="连接、安全和上传选项；修改后会自动重启服务生效"
+                           Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Translation="0,0,24">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="连接" Style="{StaticResource SectionTitleStyle}" />
+                    <Grid ColumnSpacing="16" RowSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="端口" VerticalAlignment="Center" />
+                        <TextBox x:Name="PortBox" Grid.Column="1" Width="92"
+                                 LostFocus="PortBox_LostFocus" />
+                        <TextBlock Grid.Column="2" Text="访问 IP" VerticalAlignment="Center" Margin="18,0,0,0" />
+                        <ComboBox x:Name="IpCombo" Grid.Column="3" MinWidth="300" HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding Addrs}" SelectedIndex="{Binding SelectedIp}"
+                                  SelectionChanged="IpCombo_SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="4" Content="刷新网卡" Click="RefreshIp_Click" />
+                    </Grid>
+                    <TextBlock Text="端口 1–65535，被占用时会自动顺延。访问 IP 一般选当前 Wi-Fi 网卡。"
+                               Style="{StaticResource CaptionStyle}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Translation="0,0,24">
+                <StackPanel Spacing="18">
+                    <TextBlock Text="访问与保护" Style="{StaticResource SectionTitleStyle}" />
+
+                    <Grid ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="只读模式" FontWeight="SemiBold" />
+                            <TextBlock Text="发布目录只读，访客可浏览下载、不可改动"
+                                       Style="{StaticResource CaptionStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="ReadOnlyToggle" Grid.Column="1" IsOn="{Binding ReadOnly}"
+                                      OnContent="" OffContent="" Toggled="ReadOnlyToggle_Toggled" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="保存即刷新" FontWeight="SemiBold" />
+                            <TextBlock Text="页面文件变动后，浏览器自动重载"
+                                       Style="{StaticResource CaptionStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="LiveToggle" Grid.Column="1" IsOn="{Binding Live}"
+                                      OnContent="" OffContent="" Toggled="LiveToggle_Toggled" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="访问口令" FontWeight="SemiBold" />
+                            <TextBlock Text="同网段陌生人需输入 6 位口令"
+                                       Style="{StaticResource CaptionStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="AuthToggle" Grid.Column="1" IsOn="{Binding Auth}"
+                                      OnContent="" OffContent="" Toggled="AuthToggle_Toggled" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="12" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="当前口令" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Width="116" Text="{Binding Pin}" IsReadOnly="True"
+                                 FontFamily="Consolas" />
+                        <Button Grid.Column="2" Content="换一个" Click="RegenPin_Click"
+                                IsEnabled="{Binding Auth}" />
+                        <ComboBox x:Name="TtlCombo" Grid.Column="3" MinWidth="110"
+                                  SelectedIndex="{Binding AuthTtl}" SelectionChanged="TtlCombo_SelectionChanged">
+                            <ComboBoxItem Content="仅本次" />
+                            <ComboBoxItem Content="1 小时" />
+                            <ComboBoxItem Content="今天" />
+                        </ComboBox>
+                        <TextBlock Grid.Column="4" Text="{Binding AuthStateText}" VerticalAlignment="Center"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                    <TextBlock Text="{Binding AuthNote}" Foreground="{Binding AuthNoteBrush}"
+                               Style="{StaticResource CaptionStyle}" />
+
+                    <Grid ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="允许上传" FontWeight="SemiBold" />
+                            <TextBlock Text="网页右下角显示上传按钮，手机可传文件回电脑"
+                                       Style="{StaticResource CaptionStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="UploadToggle" Grid.Column="1" IsOn="{Binding Upload}"
+                                      OnContent="" OffContent="" Toggled="UploadToggle_Toggled" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="接收目录" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Text="{Binding Inbox}" IsReadOnly="True" />
+                        <Button Grid.Column="2" Content="选择" Click="ChooseInbox_Click"
+                                IsEnabled="{Binding Upload}" />
+                        <Button Grid.Column="3" Content="打开" Click="OpenInbox_Click"
+                                IsEnabled="{Binding Upload}" />
+                    </Grid>
+                    <TextBlock Text="改动端口、IP 或开关后会自动重启服务使其生效。"
+                               Style="{StaticResource CaptionStyle}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+
+

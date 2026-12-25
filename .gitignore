@@ -1,0 +1,19 @@
+# 构建产物
+**/bin/
+**/obj/
+**/target/
+**/.vs/
+**/.vscode/
+*.apk
+*.dll
+*.pdb
+*.log
+
+# 本地发布目录
+Windows服务端/局域网文件服务 服务端/
+Windows客户端/局域网文件服务 Windows客户端/
+**/历史版本/
+
+# 本地运行配置与备份
+lan_deploy_config.json
+*.bak

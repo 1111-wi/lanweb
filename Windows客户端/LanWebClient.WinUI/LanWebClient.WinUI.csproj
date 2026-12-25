@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>LanWebClient.WinUI</RootNamespace>
+    <Version>2.2.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
+    <InformationalVersion>2.2.0 WinUI 3 客户端</InformationalVersion>
+    <Product>局域网文件服务 Windows 客户端</Product>
+    <Company>LanWebDeploy</Company>
+    <Description>局域网文件服务 Windows 客户端</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Assets\AppIcon.ico')">Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+    <!-- 只引用 WinUI 运行所需组件；不再引用 Microsoft.WindowsAppSDK 元包及 Runtime 大包（其自带整包 MSIX），避免把未使用的 AI / ML（onnxruntime、DirectML）/ Widgets 打进发布目录 -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.Base" Version="1.8.251216001" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="1.8.260803002" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="1.8.260708001" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="1.8.260803003" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="1.8.25122902" />
+    <PackageReference Include="ZXing.Net" Version="0.16.10" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PublishReadyToRun>False</PublishReadyToRun>
+    <PublishTrimmed>False</PublishTrimmed>
+  </PropertyGroup>
+
+  <!--
+    发布兜底：部分增量发布场景下 dotnet publish 不会把应用自身的 .pri（内含编译后的 XAML 资源）
+    复制到发布目录，导致运行时报 “XAML parsing failed”。这里在发布后检查并补拷一次。
+  -->
+  <Target Name="EnsureAppPriCopied" AfterTargets="Publish" Condition="'$(PublishDir)' != ''">
+    <Copy SourceFiles="$(OutDir)$(TargetName).pri"
+          DestinationFolder="$(PublishDir)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(OutDir)$(TargetName).pri') and !Exists('$(PublishDir)$(TargetName).pri')" />
+  </Target>
+
+  <!--
+    发布后精简（只删除运行时不需要的文件，不动任何功能组件）：
+    1. 未保留语言的 WinUI 本地化 .mui 及其空目录（Windows 会自动回退到中性资源）；
+    2. .winmd 编译期元数据（运行时通过投影程序集和清单加载）；
+    3. 仅调试器/分析器使用的 .NET 诊断组件。
+  -->
+  <Target Name="TrimPublishOutput" AfterTargets="Publish" Condition="'$(PublishDir)' != ''">
+    <ItemGroup>
+      <_UnusedLocaleMui Include="$(PublishDir)*\*.mui"
+                         Exclude="$(PublishDir)zh-CN\*.mui;$(PublishDir)zh-TW\*.mui;$(PublishDir)en-us\*.mui" />
+      <_UnusedLocaleDir Include="@(_UnusedLocaleMui->'%(RootDir)%(Directory)')" />
+      <_UnusedWinmd Include="$(PublishDir)**\*.winmd" />
+      <_UnusedDebugFiles Include="$(PublishDir)mscordaccore.dll;$(PublishDir)mscordaccore_*.dll;$(PublishDir)mscordbi.dll;$(PublishDir)Microsoft.DiaSymReader.Native.amd64.dll" />
+    </ItemGroup>
+    <Delete Files="@(_UnusedLocaleMui);@(_UnusedWinmd);@(_UnusedDebugFiles)" />
+    <RemoveDir Directories="@(_UnusedLocaleDir->Distinct())" />
+    <Message Importance="high" Text="TrimPublishOutput: 已移除非保留语言资源、.winmd 与调试组件。" />
+  </Target>
+</Project>
+
+
