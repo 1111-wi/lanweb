@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LanWebDeploy_WinUI.LogsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid Padding="28,22,28,28" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock Text="运行日志" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="服务启动、访问和设备处理的最近记录"
+                           Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top" Margin="0,4,0,0">
+                <ComboBox x:Name="LevelBox" SelectedIndex="0" Width="94" SelectionChanged="Filter_Changed">
+                    <ComboBoxItem Content="全部级别" />
+                    <ComboBoxItem Content="INFO" />
+                    <ComboBoxItem Content="OK" />
+                    <ComboBoxItem Content="WARN" />
+                    <ComboBoxItem Content="ERROR" />
+                </ComboBox>
+                <TextBox x:Name="SearchBox" PlaceholderText="关键词过滤" Width="150" TextChanged="Filter_Changed" />
+                <Button Content="复制选中" Click="Copy_Click" />
+                <Button Content="打开日志文件" Click="OpenLog_Click" />
+                <Button Content="清空" Click="Clear_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Translation="0,0,24" Padding="0">
+            <Grid>
+                <ListView x:Name="LogsList" ItemsSource="{Binding Logs}" SelectionMode="None"
+                          FontFamily="Consolas" HorizontalContentAlignment="Stretch">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="20,8" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="88" />
+                                    <ColumnDefinition Width="64" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Time}" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding LevelText}" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Msg}" FontSize="12" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock Text="暂无日志，启动服务后这里会实时显示。"
+                           Style="{StaticResource CaptionStyle}" Margin="24,20"
+                           Visibility="{Binding EmptyLogsVisibility}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
+
+
