@@ -281,15 +281,15 @@ public class MainActivity extends BaseActivity {
 
         LinearLayout header = Ui.row(this);
         header.setPadding(Ui.dp(this, 14), Ui.dp(this, land ? 12 : 16), Ui.dp(this, 18), Ui.dp(this, 8));
-        // 左上角大图标：点击切换到客户端
+        // 左上角大图标：点击弹出服务端 / 客户端选项菜单
         ImageView modeIcon = new ImageView(this);
         modeIcon.setImageResource(R.mipmap.ic_launcher);
         modeIcon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         modeIcon.setBackground(Ui.rippleOnly());
         modeIcon.setClickable(true);
         modeIcon.setFocusable(true);
-        modeIcon.setContentDescription("点击切换到客户端");
-        modeIcon.setOnClickListener(v -> ModeSwitch.toClient(this));
+        modeIcon.setContentDescription("点击选择服务端或客户端");
+        modeIcon.setOnClickListener(v -> ModeSwitch.showModeMenu(this, v, true));
         LinearLayout.LayoutParams iconLp = Ui.lp(Ui.dp(this, 46), Ui.dp(this, 46));
         iconLp.rightMargin = Ui.dp(this, 10);
         header.addView(modeIcon, iconLp);

@@ -27,7 +27,6 @@
             </NavigationView.Resources>
             <NavigationView.PaneHeader>
                 <Button x:Name="ModeSwitchButton"
-                        Click="ModeSwitchButton_Click"
                         Background="Transparent"
                         BorderBrush="Transparent"
                         BorderThickness="0"
@@ -36,7 +35,21 @@
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch"
                         CornerRadius="10"
-                        ToolTipService.ToolTip="点击切换服务端 / 客户端">
+                        ToolTipService.ToolTip="点击选择服务端或客户端">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <ToggleMenuFlyoutItem x:Name="ModeServerItem" Text="服务端" Click="ModeServerItem_Click">
+                                <ToggleMenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE80F;" />
+                                </ToggleMenuFlyoutItem.Icon>
+                            </ToggleMenuFlyoutItem>
+                            <ToggleMenuFlyoutItem x:Name="ModeClientItem" Text="客户端" Click="ModeClientItem_Click">
+                                <ToggleMenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8B7;" />
+                                </ToggleMenuFlyoutItem.Icon>
+                            </ToggleMenuFlyoutItem>
+                        </MenuFlyout>
+                    </Button.Flyout>
                     <Grid ColumnSpacing="10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -49,7 +62,7 @@
                         </Border>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
                             <TextBlock Text="局域网文件服务" FontSize="14" FontWeight="SemiBold" />
-                            <TextBlock x:Name="ModeSubtitleText" Text="服务端 · 点击切换"
+                            <TextBlock x:Name="ModeSubtitleText" Text="服务端 · 点击选择模式"
                                        FontSize="11" TextTrimming="CharacterEllipsis"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
@@ -63,7 +76,7 @@
 
             <NavigationView.PaneFooter>
                 <StackPanel Padding="14,8,14,18" Spacing="2">
-                    <TextBlock x:Name="FooterVersionText" Text="WinUI 3 · v3.0.0" FontSize="11"
+                    <TextBlock x:Name="FooterVersionText" Text="WinUI 3 · v3.1.0" FontSize="11"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <TextBlock x:Name="FooterHintText" Text="Rust 服务后端" FontSize="11"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />

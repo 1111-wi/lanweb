@@ -209,7 +209,8 @@ public sealed partial class MainWindow : Window
 
     private void ApplyModeChrome(bool navigateToRemembered)
     {
-        ModeSubtitleText.Text = _mode == ModeServer ? "服务端 · 点击切换" : "客户端 · 点击切换";
+        ModeSubtitleText.Text = _mode == ModeServer ? "服务端 · 点击选择模式" : "客户端 · 点击选择模式";
+        SyncModeMenuState();
         FooterHintText.Text = _mode == ModeServer ? "Rust 服务后端" : "与安卓版共用接口";
         Title = _mode == ModeServer ? "局域网文件服务 · 服务端" : "局域网文件服务 · 客户端";
         AppWindow.Title = Title;
@@ -294,17 +295,41 @@ public sealed partial class MainWindow : Window
             _lastClientTag = tag;
     }
 
-    private void ModeSwitchButton_Click(object sender, RoutedEventArgs e)
+    private void ModeServerItem_Click(object sender, RoutedEventArgs e)
+        => SelectModeFromMenu(ModeServer);
+
+    private void ModeClientItem_Click(object sender, RoutedEventArgs e)
+        => SelectModeFromMenu(ModeClient);
+
+    /// <summary>点击左上角模式按钮弹出选项菜单后，按选择的模式切换。</summary>
+    private void SelectModeFromMenu(string mode)
     {
-        if (!_loaded) return;
+        if (!_loaded)
+        {
+            SyncModeMenuState();
+            return;
+        }
+        if (_mode == mode)
+        {
+            SyncModeMenuState();
+            return;
+        }
         SaveCurrentTag();
-        _mode = _mode == ModeServer ? ModeClient : ModeServer;
+        _mode = mode;
         SaveUiPrefs();
+        SyncModeMenuState();
         ApplyModeChrome(true);
         ShowNotice(InfoBarSeverity.Informational,
             _mode == ModeServer ? "已切换至服务端" : "已切换至客户端",
             _mode == ModeServer ? "当前显示服务端页面，服务继续在后台运行。" : "当前显示客户端页面，可直接连接局域网内的服务端。",
             3);
+    }
+
+    private void SyncModeMenuState()
+    {
+        if (ModeServerItem is null || ModeClientItem is null) return;
+        ModeServerItem.IsChecked = _mode == ModeServer;
+        ModeClientItem.IsChecked = _mode == ModeClient;
     }
 
     private void SaveCurrentTag()

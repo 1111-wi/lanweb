@@ -185,8 +185,8 @@ public class BrowseActivity extends BaseActivity {
         top.setPadding(Ui.dp(this, 10), Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 8));
         root.addView(top, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // 左上角大图标：点击切换到服务端
-        ImageView modeIcon = ModeSwitch.appIcon(this, true);
+        // 左上角大图标：点击弹出服务端 / 客户端选项菜单
+        ImageView modeIcon = ModeSwitch.appIcon(this, false);
         LinearLayout.LayoutParams mlp = Ui.lp(Ui.dp(this, 36), Ui.dp(this, 36));
         mlp.rightMargin = Ui.dp(this, 2);
         top.addView(modeIcon, mlp);

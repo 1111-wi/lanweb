@@ -10,8 +10,8 @@ $PROJ     = Split-Path -Parent $MyInvocation.MyCommand.Path
 $WORK     = "C:\AndroidBuild\work-unified"
 $OUT      = "C:\AndroidBuild\out-unified"
 $KEYSTORE = "C:\AndroidBuild\lanweb.keystore"
-$VER_NAME = "2.0.0"
-$VER_CODE = "37"
+$VER_NAME = "2.1.0"
+$VER_CODE = "38"
 
 $env:JAVA_HOME = $JDK
 $env:PATH = "$JDK\bin;$BT;$env:PATH"

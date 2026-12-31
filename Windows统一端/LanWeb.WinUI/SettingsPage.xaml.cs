@@ -744,10 +744,10 @@ public sealed partial class SettingsPage : Page
 
     private void BuildAbout()
     {
-        var section = Section("关于", "局域网文件服务 Windows 统一端 v3.0.0 · 服务端 + 客户端 · WinUI 3 / Windows App SDK 1.8");
+        var section = Section("关于", "局域网文件服务 Windows 统一端 v3.1.0 · 服务端 + 客户端 · WinUI 3 / Windows App SDK 1.8");
         section.Children.Add(new TextBlock
         {
-            Text = "同一程序内通过左上角「局域网文件服务」大图标切换服务端与客户端：服务端提供站点发布、访问保护、上传收件箱与运行日志；客户端复用 /__api 接口连接 Windows / 安卓服务端，支持断点续传、限速、搜索排序、多连接切换与连接诊断。",
+            Text = "同一程序内点击左上角「局域网文件服务」大图标弹出选项菜单，选择服务端或客户端后切换：服务端提供站点发布、访问保护、上传收件箱与运行日志；客户端复用 /__api 接口连接 Windows / 安卓服务端，支持断点续传、限速、搜索排序、多连接切换与连接诊断。",
             TextWrapping = TextWrapping.Wrap,
             Style = CaptionStyle()
         });

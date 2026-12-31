@@ -2,12 +2,17 @@ package cn.lanweb.mobile;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.PopupMenu;
 
 import cn.lanweb.app.R;
 
-/** 统一端模式切换：点击左上角「局域网文件服务」大图标在服务端与客户端之间切换。 */
+/** 统一端模式切换：点击左上角「局域网文件服务」大图标弹出选项菜单（服务端 / 客户端）。 */
 public final class ModeSwitch {
+    private static final int ITEM_SERVER = 1;
+    private static final int ITEM_CLIENT = 2;
+
     private ModeSwitch() {
     }
 
@@ -53,22 +58,42 @@ public final class ModeSwitch {
         a.startActivities(new Intent[]{home, settings});
     }
 
-    /** 统一的左上角大图标：显示应用图标，点击切换模式。 */
-    public static ImageView appIcon(Activity a, boolean toServer) {
+    /** 弹出模式选项菜单：显示当前模式，选择另一项后才真正切换。 */
+    public static void showModeMenu(Activity a, View anchor, boolean currentIsServer) {
+        if (a.isFinishing() || a.isDestroyed()) {
+            return;
+        }
+        PopupMenu menu = new PopupMenu(a, anchor);
+        menu.getMenu().add(0, ITEM_SERVER, 0, "服务端").setCheckable(true).setChecked(currentIsServer);
+        menu.getMenu().add(0, ITEM_CLIENT, 1, "客户端").setCheckable(true).setChecked(!currentIsServer);
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == ITEM_SERVER) {
+                if (!currentIsServer) {
+                    toServer(a);
+                }
+                return true;
+            }
+            if (item.getItemId() == ITEM_CLIENT) {
+                if (currentIsServer) {
+                    toClient(a);
+                }
+                return true;
+            }
+            return false;
+        });
+        menu.show();
+    }
+
+    /** 统一的左上角大图标：显示应用图标，点击弹出服务端 / 客户端选项菜单。 */
+    public static ImageView appIcon(Activity a, boolean currentIsServer) {
         ImageView iv = new ImageView(a);
         iv.setImageResource(R.mipmap.ic_launcher);
         iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        iv.setContentDescription(toServer ? "点击切换到服务端" : "点击切换到客户端");
+        iv.setContentDescription("点击选择服务端或客户端");
         iv.setBackground(Ui.rippleOnly());
         iv.setClickable(true);
         iv.setFocusable(true);
-        iv.setOnClickListener(v -> {
-            if (toServer) {
-                toServer(a);
-            } else {
-                toClient(a);
-            }
-        });
+        iv.setOnClickListener(v -> showModeMenu(a, v, currentIsServer));
         return iv;
     }
 }

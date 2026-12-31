@@ -1,11 +1,11 @@
 # 局域网文件服务 · Android 统一端
 
-原生 Android 应用（纯 Java + 系统控件，不依赖 Gradle / AndroidX），把原「Android 服务端」与「Android 扫码客户端」合并为同一个应用：一套安装包同时具备服务端与客户端能力，通过左上角的「局域网文件服务」大图标切换模式。
+原生 Android 应用（纯 Java + 系统控件，不依赖 Gradle / AndroidX），把原「Android 服务端」与「Android 扫码客户端」合并为同一个应用：一套安装包同时具备服务端与客户端能力，通过左上角的「局域网文件服务」大图标弹出选项菜单切换模式。
 
 - 包名：`cn.lanweb.app`
-- 版本：v2.0.0（versionCode 37）
+- 版本：v2.1.0（versionCode 38）
 - 应用名：局域网文件服务
-- 成品：`局域网文件服务 安卓统一端 v2.0.0.apk`
+- 成品：`局域网文件服务 安卓统一端 v2.1.0.apk`
 
 ## 功能概览
 
@@ -21,7 +21,7 @@
 - 设置目录：传输与存储、浏览与列表、外观与个性化、连接与隐私、关于与维护，以及合并后的「服务端设置」入口。
 
 ### 统一端交互
-- **模式切换**：点击左上角「局域网文件服务」大图标在服务端 / 客户端之间切换。服务端主界面顶部左侧、客户端首页、浏览页、传输任务页、设置页左上角都提供同一个大图标。
+- **模式切换**：点击左上角「局域网文件服务」大图标弹出选项菜单，列出「服务端」「客户端」并勾选当前模式，点击另一项后才切换。服务端主界面顶部左侧、客户端首页、浏览页、传输任务页、设置页左上角都提供同一个大图标。
 - **切换不打断后台任务**：切换只清空 Activity 任务栈（`FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`），服务端前台服务与客户端传输服务仍在后台继续运行。
 - **合并设置**：
   - 客户端设置页新增第 6 个分类「服务端设置」，可切换到服务端并直接打开服务端「设置」标签页。
@@ -59,7 +59,7 @@ Android统一端/
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-脚本流程：复制源码到英文工作路径 → `aapt2 compile` → `aapt2 link`（minSdk 24，targetSdk 34，versionCode 37，versionName 2.0.0）→ `javac --release 8` → 将 class 打成 `classes.jar` 后交给 `d8`（避免 Windows 命令行过长）→ 写入 `classes.dex` → `zipalign` → `apksigner` 签名并校验，最终生成 `局域网文件服务 安卓统一端 v2.0.0.apk`。
+脚本流程：复制源码到英文工作路径 → `aapt2 compile` → `aapt2 link`（minSdk 24，targetSdk 34，versionCode 38，versionName 2.1.0）→ `javac --release 8` → 将 class 打成 `classes.jar` 后交给 `d8`（避免 Windows 命令行过长）→ 写入 `classes.dex` → `zipalign` → `apksigner` 签名并校验，最终生成 `局域网文件服务 安卓统一端 v2.1.0.apk`。
 
 ## 权限说明
 

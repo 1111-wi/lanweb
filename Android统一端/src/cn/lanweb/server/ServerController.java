@@ -38,7 +38,7 @@ import cn.lanweb.server.core.LanServerEngine;
  * 唤醒锁、访问记录导出。服务由 {@link ServerService} 保活。
  */
 public final class ServerController {
-    public static final String VERSION_NAME = "2.0.0";
+    public static final String VERSION_NAME = "2.1.0";
     public static final String CHANNEL_ID = "lanweb_server";
     public static final int NOTIF_ID = 0x4C57;
 

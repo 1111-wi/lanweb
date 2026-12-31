@@ -222,9 +222,9 @@ public class ConnectActivity extends BaseActivity {
         root.setPadding(p, Ui.dp(this, 28), p, Ui.dp(this, 28));
         sv.addView(root, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // 标题：左上角大图标点击切换到服务端
+        // 标题：左上角大图标点击弹出服务端 / 客户端选项菜单
         LinearLayout brandRow = Ui.row(this);
-        ImageView modeIcon = ModeSwitch.appIcon(this, true);
+        ImageView modeIcon = ModeSwitch.appIcon(this, false);
         LinearLayout.LayoutParams ilp = Ui.lp(Ui.dp(this, 42), Ui.dp(this, 42));
         ilp.rightMargin = Ui.dp(this, 10);
         brandRow.addView(modeIcon, ilp);
@@ -260,7 +260,7 @@ public class ConnectActivity extends BaseActivity {
 
         root.addView(brandRow, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView sub = Ui.text(this, "客户端 · 扫码连接设备，点左上角图标切换服务端", 13, Ui.SUB, false);
+        TextView sub = Ui.text(this, "客户端 · 扫码连接设备，点左上角图标选择模式", 13, Ui.SUB, false);
         sub.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), 0, 0);
         root.addView(sub);
 
